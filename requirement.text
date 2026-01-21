@@ -1,0 +1,6 @@
+psutil
+requests
+playsound==1.2.2
+pyautogui
+pywhatkit
+win10toast
