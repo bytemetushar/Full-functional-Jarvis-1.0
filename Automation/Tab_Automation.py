@@ -75,60 +75,59 @@ def mute_tab():
 
 
 def handle_browser_action(text):
+    try:
+        if "go back" in text or "back jao" in text or "piche jao" in text:
+            go_back()
 
-    if "go back" in text or "back jao" in text or "piche jao" in text:
-        go_back()
+        elif "go forward" in text or "aage jao" in text:
+            go_forward()
 
-    elif "go forward" in text or "aage jao" in text:
-        go_forward()
+        elif "refresh page" in text or "reload page" in text or "page refresh karo" in text:
+            refresh_page()
 
-    elif "refresh page" in text or "reload page" in text or "page refresh karo" in text:
-        refresh_page()
+        elif "hard refresh" in text or "force reload" in text:
+            hard_refresh()
 
-    elif "hard refresh" in text or "force reload" in text:
-        hard_refresh()
+        elif "new tab" in text or "open new tab" in text or "new tab kholo" in text:
+            new_tab()
 
-    elif "new tab" in text or "open new tab" in text or "new tab kholo" in text:
-        new_tab()
+        elif "close tab" in text or "tab band karo" in text:
+            close_tab()
 
-    elif "close tab" in text or "tab band karo" in text:
-        close_tab()
+        elif "reopen tab" in text or "last tab wapas kholo" in text:    
+            reopen_last_tab()
 
-    elif "reopen tab" in text or "last tab wapas kholo" in text:    
-        reopen_last_tab()
+        elif "next tab" in text or "agli tab" in text:
+            next_tab()
 
-    elif "next tab" in text or "agli tab" in text:
-        next_tab()
+        elif "previous tab" in text or "pichli tab" in text:
+            previous_tab()
 
-    elif "previous tab" in text or "pichli tab" in text:
-        previous_tab()
+        elif "address bar" in text or "url bar" in text or "search bar kholo" in text:
+            focus_address_bar()
 
-    elif "address bar" in text or "url bar" in text or "search bar kholo" in text:
-        focus_address_bar()
+        elif "close window" in text or "window band karo" in text:
+            close_window()
 
-    elif "close window" in text or "window band karo" in text:
-        close_window()
+        elif "minimize window" in text or "window chhota karo" in text:
+            minimize_window()
 
-    elif "minimize window" in text or "window chhota karo" in text:
-        minimize_window()
+        elif "maximize window" in text or "window bada karo" in text:
+            maximize_window()
 
-    elif "maximize window" in text or "window bada karo" in text:
-        maximize_window()
+        elif "switch window" in text or "window change karo" in text:
+            switch_window()
 
-    elif "switch window" in text or "window change karo" in text:
-        switch_window()
+        elif "scroll up" in text or "upar scroll karo" in text:
+            scroll_up()
 
-    elif "scroll up" in text or "upar scroll karo" in text:
-        scroll_up()
+        elif "scroll down" in text or "niche scroll karo" in text:
+            scroll_down()
+            
+        elif "mute tab" in text or "tab mute karo" in text:
+            mute_tab()
 
-    elif "scroll down" in text or "neeche scroll karo" in text:
-        scroll_down()
-
-    elif "play" in text or "pause video" in text or "play video" in text or "pause music" in text or "stop music" in text or "play music" in text:
-        play_pause_media()
-
-    elif "mute tab" in text or "tab mute karo" in text:
-        mute_tab()
-
-    else:
-        pass
+        else:
+            pass
+    except Exception as e:
+        Fast_DeepFake_TTS.speak("Some thing is wrong sir")
